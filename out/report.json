@@ -1,0 +1,1375 @@
+{
+  "scenario": {
+    "devices": {
+      "S1": {
+        "role": "spine",
+        "table": 26
+      },
+      "S2": {
+        "role": "spine",
+        "table": 26
+      },
+      "S3": {
+        "role": "spine",
+        "table": 26
+      },
+      "L1A": {
+        "role": "leaf",
+        "table": 30
+      },
+      "L1B": {
+        "role": "leaf",
+        "table": 30
+      },
+      "H11": {
+        "role": "host",
+        "table": 0
+      },
+      "H12": {
+        "role": "host",
+        "table": 0
+      },
+      "L2A": {
+        "role": "leaf",
+        "table": 30
+      },
+      "L2B": {
+        "role": "leaf",
+        "table": 30
+      },
+      "H21": {
+        "role": "host",
+        "table": 0
+      },
+      "H22": {
+        "role": "host",
+        "table": 0
+      },
+      "L3A": {
+        "role": "leaf",
+        "table": 30
+      },
+      "L3B": {
+        "role": "leaf",
+        "table": 30
+      },
+      "H31": {
+        "role": "host",
+        "table": 0
+      },
+      "H32": {
+        "role": "host",
+        "table": 0
+      }
+    },
+    "links": {
+      "L1A-S1": 1800.0,
+      "L1A-S2": 1800.0,
+      "L1A-S3": 1800.0,
+      "L1B-S1": 1800.0,
+      "L1B-S2": 1800.0,
+      "L1B-S3": 1800.0,
+      "H11-L1A": 2000.0,
+      "H11-L1B": 2000.0,
+      "H12-L1A": 2000.0,
+      "H12-L1B": 2000.0,
+      "L2A-S1": 1800.0,
+      "L2A-S2": 1800.0,
+      "L2A-S3": 1800.0,
+      "L2B-S1": 1800.0,
+      "L2B-S2": 1800.0,
+      "L2B-S3": 1800.0,
+      "H21-L2A": 2000.0,
+      "H21-L2B": 2000.0,
+      "H22-L2A": 2000.0,
+      "H22-L2B": 2000.0,
+      "L3A-S1": 1800.0,
+      "L3A-S2": 1800.0,
+      "L3A-S3": 1800.0,
+      "L3B-S1": 1800.0,
+      "L3B-S2": 1800.0,
+      "L3B-S3": 1800.0,
+      "H31-L3A": 2000.0,
+      "H31-L3B": 2000.0,
+      "H32-L3A": 2000.0,
+      "H32-L3B": 2000.0
+    },
+    "flows": {
+      "total": 96,
+      "deferrable": 42,
+      "bw_total": 8660.0,
+      "bw_avg": 90.2
+    },
+    "upgrades": [
+      {
+        "id": "T1",
+        "device": "S1",
+        "window": [
+          30,
+          60
+        ],
+        "deferrable": false,
+        "latest_start": 30
+      },
+      {
+        "id": "T2",
+        "device": "L2A",
+        "window": [
+          45,
+          75
+        ],
+        "deferrable": true,
+        "latest_start": 60
+      }
+    ]
+  },
+  "overlaps": [
+    [
+      "T1",
+      "T2",
+      45,
+      60
+    ]
+  ],
+  "plans": [
+    "原计划(窗口交叠)",
+    "延后 T2(L2A) 至 [60, 90)"
+  ],
+  "chosen": {
+    "reserved": "延后 T2(L2A) 至 [60, 90)",
+    "reactive": "延后 T2(L2A) 至 [60, 90)"
+  },
+  "runs": {
+    "reserved": {
+      "原计划(窗口交叠)": {
+        "label": "reserved | 原计划(窗口交叠)",
+        "reserve": 0.15,
+        "horizon": 173,
+        "flows_total": 96,
+        "flows_done": 81,
+        "flows_active_at_end": 0,
+        "flows_lost": 15,
+        "flows_lost_bw": 1280.0,
+        "lost_by_reason": {
+          "device-offline": 8,
+          "no-capacity": 7
+        },
+        "lost_by_priority": {
+          "1": 1,
+          "2": 11,
+          "3": 3
+        },
+        "flows_deferred": 14,
+        "defer_ticks_total": 153,
+        "defer_ticks_max": 21,
+        "migrations_total": 31,
+        "migration_bw_total": 2620.0,
+        "migrations_by_reason": {
+          "upgrade-start": {
+            "count": 23,
+            "bw": 2000.0
+          },
+          "rollback": {
+            "count": 8,
+            "bw": 620.0
+          }
+        },
+        "oversub_ticks": 0,
+        "oversub_periods": [],
+        "oversub_by_resource": [],
+        "forwardable_ratio_mean": 0.9679,
+        "forwardable_ratio_min": 0.7097,
+        "goodput_bw_ratio": 0.9658,
+        "packets_forwarded": 33708,
+        "packets_dropped": 1320,
+        "packet_loss_ratio": 0.0377,
+        "rollbacks": [
+          {
+            "tick": 60,
+            "device": "S1",
+            "moved_back": 2,
+            "stayed": 0,
+            "forwardable": 27,
+            "waiting": 10
+          },
+          {
+            "tick": 75,
+            "device": "L2A",
+            "moved_back": 6,
+            "stayed": 0,
+            "forwardable": 41,
+            "waiting": 3
+          }
+        ]
+      },
+      "延后 T2(L2A) 至 [60, 90)": {
+        "label": "reserved | 延后 T2(L2A) 至 [60, 90)",
+        "reserve": 0.15,
+        "horizon": 173,
+        "flows_total": 96,
+        "flows_done": 88,
+        "flows_active_at_end": 0,
+        "flows_lost": 8,
+        "flows_lost_bw": 840.0,
+        "lost_by_reason": {
+          "no-capacity": 8
+        },
+        "lost_by_priority": {
+          "1": 1,
+          "2": 5,
+          "3": 2
+        },
+        "flows_deferred": 9,
+        "defer_ticks_total": 38,
+        "defer_ticks_max": 11,
+        "migrations_total": 41,
+        "migration_bw_total": 3420.0,
+        "migrations_by_reason": {
+          "upgrade-start": {
+            "count": 32,
+            "bw": 2660.0
+          },
+          "rollback": {
+            "count": 9,
+            "bw": 760.0
+          }
+        },
+        "oversub_ticks": 0,
+        "oversub_periods": [],
+        "oversub_by_resource": [],
+        "forwardable_ratio_mean": 0.9936,
+        "forwardable_ratio_min": 0.9535,
+        "goodput_bw_ratio": 0.9883,
+        "packets_forwarded": 33304,
+        "packets_dropped": 478,
+        "packet_loss_ratio": 0.0141,
+        "rollbacks": [
+          {
+            "tick": 60,
+            "device": "S1",
+            "moved_back": 3,
+            "stayed": 0,
+            "forwardable": 39,
+            "waiting": 0
+          },
+          {
+            "tick": 90,
+            "device": "L2A",
+            "moved_back": 6,
+            "stayed": 0,
+            "forwardable": 34,
+            "waiting": 0
+          }
+        ]
+      }
+    },
+    "reactive": {
+      "原计划(窗口交叠)": {
+        "label": "reactive | 原计划(窗口交叠)",
+        "reserve": 0.0,
+        "horizon": 173,
+        "flows_total": 96,
+        "flows_done": 85,
+        "flows_active_at_end": 0,
+        "flows_lost": 11,
+        "flows_lost_bw": 860.0,
+        "lost_by_reason": {
+          "device-offline": 9,
+          "no-capacity": 2
+        },
+        "lost_by_priority": {
+          "2": 9,
+          "3": 2
+        },
+        "flows_deferred": 12,
+        "defer_ticks_total": 136,
+        "defer_ticks_max": 15,
+        "migrations_total": 34,
+        "migration_bw_total": 2900.0,
+        "migrations_by_reason": {
+          "upgrade-start": {
+            "count": 25,
+            "bw": 2180.0
+          },
+          "rollback": {
+            "count": 9,
+            "bw": 720.0
+          }
+        },
+        "oversub_ticks": 4,
+        "oversub_periods": [
+          {
+            "start": 71,
+            "end": 75
+          }
+        ],
+        "oversub_by_resource": [
+          {
+            "resource": "L2B",
+            "start": 71,
+            "end": 75,
+            "peak_ratio": 1.067
+          },
+          {
+            "resource": "L2B-S1",
+            "start": 71,
+            "end": 75,
+            "peak_ratio": 1.111
+          }
+        ],
+        "forwardable_ratio_mean": 0.9716,
+        "forwardable_ratio_min": 0.7188,
+        "goodput_bw_ratio": 0.9704,
+        "packets_forwarded": 35740,
+        "packets_dropped": 1178,
+        "packet_loss_ratio": 0.0319,
+        "rollbacks": [
+          {
+            "tick": 60,
+            "device": "S1",
+            "moved_back": 2,
+            "stayed": 0,
+            "forwardable": 28,
+            "waiting": 10
+          },
+          {
+            "tick": 75,
+            "device": "L2A",
+            "moved_back": 7,
+            "stayed": 0,
+            "forwardable": 46,
+            "waiting": 1
+          }
+        ]
+      },
+      "延后 T2(L2A) 至 [60, 90)": {
+        "label": "reactive | 延后 T2(L2A) 至 [60, 90)",
+        "reserve": 0.0,
+        "horizon": 173,
+        "flows_total": 96,
+        "flows_done": 94,
+        "flows_active_at_end": 0,
+        "flows_lost": 2,
+        "flows_lost_bw": 200.0,
+        "lost_by_reason": {
+          "no-capacity": 2
+        },
+        "lost_by_priority": {
+          "2": 1,
+          "3": 1
+        },
+        "flows_deferred": 4,
+        "defer_ticks_total": 33,
+        "defer_ticks_max": 19,
+        "migrations_total": 43,
+        "migration_bw_total": 3700.0,
+        "migrations_by_reason": {
+          "upgrade-start": {
+            "count": 34,
+            "bw": 2880.0
+          },
+          "rollback": {
+            "count": 9,
+            "bw": 820.0
+          }
+        },
+        "oversub_ticks": 24,
+        "oversub_periods": [
+          {
+            "start": 63,
+            "end": 87
+          }
+        ],
+        "oversub_by_resource": [
+          {
+            "resource": "L2B-S1",
+            "start": 63,
+            "end": 87,
+            "peak_ratio": 1.211
+          },
+          {
+            "resource": "L2B",
+            "start": 68,
+            "end": 74,
+            "peak_ratio": 1.1
+          },
+          {
+            "resource": "L2B",
+            "start": 76,
+            "end": 81,
+            "peak_ratio": 1.1
+          }
+        ],
+        "forwardable_ratio_mean": 0.9949,
+        "forwardable_ratio_min": 0.94,
+        "goodput_bw_ratio": 0.9869,
+        "packets_forwarded": 36170,
+        "packets_dropped": 500,
+        "packet_loss_ratio": 0.0136,
+        "rollbacks": [
+          {
+            "tick": 60,
+            "device": "S1",
+            "moved_back": 3,
+            "stayed": 0,
+            "forwardable": 41,
+            "waiting": 0
+          },
+          {
+            "tick": 90,
+            "device": "L2A",
+            "moved_back": 6,
+            "stayed": 0,
+            "forwardable": 38,
+            "waiting": 0
+          }
+        ]
+      }
+    }
+  },
+  "sweep": {
+    "原计划(窗口交叠)": [
+      {
+        "label": "reserve=0.00 | 原计划(窗口交叠)",
+        "reserve": 0.0,
+        "horizon": 173,
+        "flows_total": 96,
+        "flows_done": 85,
+        "flows_active_at_end": 0,
+        "flows_lost": 11,
+        "flows_lost_bw": 860.0,
+        "lost_by_reason": {
+          "device-offline": 9,
+          "no-capacity": 2
+        },
+        "lost_by_priority": {
+          "2": 9,
+          "3": 2
+        },
+        "flows_deferred": 12,
+        "defer_ticks_total": 136,
+        "defer_ticks_max": 15,
+        "migrations_total": 34,
+        "migration_bw_total": 2900.0,
+        "migrations_by_reason": {
+          "upgrade-start": {
+            "count": 25,
+            "bw": 2180.0
+          },
+          "rollback": {
+            "count": 9,
+            "bw": 720.0
+          }
+        },
+        "oversub_ticks": 4,
+        "oversub_periods": [
+          {
+            "start": 71,
+            "end": 75
+          }
+        ],
+        "oversub_by_resource": [
+          {
+            "resource": "L2B",
+            "start": 71,
+            "end": 75,
+            "peak_ratio": 1.067
+          },
+          {
+            "resource": "L2B-S1",
+            "start": 71,
+            "end": 75,
+            "peak_ratio": 1.111
+          }
+        ],
+        "forwardable_ratio_mean": 0.9716,
+        "forwardable_ratio_min": 0.7188,
+        "goodput_bw_ratio": 0.9704,
+        "packets_forwarded": 35740,
+        "packets_dropped": 1178,
+        "packet_loss_ratio": 0.0319,
+        "rollbacks": [
+          {
+            "tick": 60,
+            "device": "S1",
+            "moved_back": 2,
+            "stayed": 0,
+            "forwardable": 28,
+            "waiting": 10
+          },
+          {
+            "tick": 75,
+            "device": "L2A",
+            "moved_back": 7,
+            "stayed": 0,
+            "forwardable": 46,
+            "waiting": 1
+          }
+        ]
+      },
+      {
+        "label": "reserve=0.05 | 原计划(窗口交叠)",
+        "reserve": 0.05,
+        "horizon": 173,
+        "flows_total": 96,
+        "flows_done": 84,
+        "flows_active_at_end": 0,
+        "flows_lost": 12,
+        "flows_lost_bw": 940.0,
+        "lost_by_reason": {
+          "device-offline": 9,
+          "no-capacity": 3
+        },
+        "lost_by_priority": {
+          "2": 9,
+          "3": 3
+        },
+        "flows_deferred": 13,
+        "defer_ticks_total": 143,
+        "defer_ticks_max": 15,
+        "migrations_total": 34,
+        "migration_bw_total": 2900.0,
+        "migrations_by_reason": {
+          "upgrade-start": {
+            "count": 25,
+            "bw": 2180.0
+          },
+          "rollback": {
+            "count": 9,
+            "bw": 720.0
+          }
+        },
+        "oversub_ticks": 3,
+        "oversub_periods": [
+          {
+            "start": 71,
+            "end": 72
+          },
+          {
+            "start": 73,
+            "end": 75
+          }
+        ],
+        "oversub_by_resource": [
+          {
+            "resource": "L2B",
+            "start": 71,
+            "end": 72,
+            "peak_ratio": 1.033
+          },
+          {
+            "resource": "L2B-S1",
+            "start": 71,
+            "end": 72,
+            "peak_ratio": 1.067
+          },
+          {
+            "resource": "L2B",
+            "start": 73,
+            "end": 74,
+            "peak_ratio": 1.033
+          },
+          {
+            "resource": "L2B-S1",
+            "start": 73,
+            "end": 75,
+            "peak_ratio": 1.067
+          }
+        ],
+        "forwardable_ratio_mean": 0.9705,
+        "forwardable_ratio_min": 0.7188,
+        "goodput_bw_ratio": 0.9693,
+        "packets_forwarded": 35508,
+        "packets_dropped": 1218,
+        "packet_loss_ratio": 0.0332,
+        "rollbacks": [
+          {
+            "tick": 60,
+            "device": "S1",
+            "moved_back": 2,
+            "stayed": 0,
+            "forwardable": 28,
+            "waiting": 10
+          },
+          {
+            "tick": 75,
+            "device": "L2A",
+            "moved_back": 7,
+            "stayed": 0,
+            "forwardable": 44,
+            "waiting": 2
+          }
+        ]
+      },
+      {
+        "label": "reserve=0.10 | 原计划(窗口交叠)",
+        "reserve": 0.1,
+        "horizon": 173,
+        "flows_total": 96,
+        "flows_done": 83,
+        "flows_active_at_end": 0,
+        "flows_lost": 13,
+        "flows_lost_bw": 1020.0,
+        "lost_by_reason": {
+          "device-offline": 9,
+          "no-capacity": 4
+        },
+        "lost_by_priority": {
+          "1": 1,
+          "2": 9,
+          "3": 3
+        },
+        "flows_deferred": 13,
+        "defer_ticks_total": 144,
+        "defer_ticks_max": 16,
+        "migrations_total": 30,
+        "migration_bw_total": 2640.0,
+        "migrations_by_reason": {
+          "upgrade-start": {
+            "count": 23,
+            "bw": 2140.0
+          },
+          "rollback": {
+            "count": 7,
+            "bw": 500.0
+          }
+        },
+        "oversub_ticks": 3,
+        "oversub_periods": [
+          {
+            "start": 71,
+            "end": 72
+          },
+          {
+            "start": 73,
+            "end": 75
+          }
+        ],
+        "oversub_by_resource": [
+          {
+            "resource": "L2B-S1",
+            "start": 71,
+            "end": 72,
+            "peak_ratio": 1.067
+          },
+          {
+            "resource": "L2B-S1",
+            "start": 73,
+            "end": 75,
+            "peak_ratio": 1.067
+          }
+        ],
+        "forwardable_ratio_mean": 0.9695,
+        "forwardable_ratio_min": 0.7097,
+        "goodput_bw_ratio": 0.9688,
+        "packets_forwarded": 35030,
+        "packets_dropped": 1232,
+        "packet_loss_ratio": 0.034,
+        "rollbacks": [
+          {
+            "tick": 60,
+            "device": "S1",
+            "moved_back": 2,
+            "stayed": 0,
+            "forwardable": 27,
+            "waiting": 10
+          },
+          {
+            "tick": 75,
+            "device": "L2A",
+            "moved_back": 5,
+            "stayed": 0,
+            "forwardable": 43,
+            "waiting": 2
+          }
+        ]
+      },
+      {
+        "label": "reserve=0.15 | 原计划(窗口交叠)",
+        "reserve": 0.15,
+        "horizon": 173,
+        "flows_total": 96,
+        "flows_done": 81,
+        "flows_active_at_end": 0,
+        "flows_lost": 15,
+        "flows_lost_bw": 1280.0,
+        "lost_by_reason": {
+          "device-offline": 8,
+          "no-capacity": 7
+        },
+        "lost_by_priority": {
+          "1": 1,
+          "2": 11,
+          "3": 3
+        },
+        "flows_deferred": 14,
+        "defer_ticks_total": 153,
+        "defer_ticks_max": 21,
+        "migrations_total": 31,
+        "migration_bw_total": 2620.0,
+        "migrations_by_reason": {
+          "upgrade-start": {
+            "count": 23,
+            "bw": 2000.0
+          },
+          "rollback": {
+            "count": 8,
+            "bw": 620.0
+          }
+        },
+        "oversub_ticks": 0,
+        "oversub_periods": [],
+        "oversub_by_resource": [],
+        "forwardable_ratio_mean": 0.9679,
+        "forwardable_ratio_min": 0.7097,
+        "goodput_bw_ratio": 0.9658,
+        "packets_forwarded": 33708,
+        "packets_dropped": 1320,
+        "packet_loss_ratio": 0.0377,
+        "rollbacks": [
+          {
+            "tick": 60,
+            "device": "S1",
+            "moved_back": 2,
+            "stayed": 0,
+            "forwardable": 27,
+            "waiting": 10
+          },
+          {
+            "tick": 75,
+            "device": "L2A",
+            "moved_back": 6,
+            "stayed": 0,
+            "forwardable": 41,
+            "waiting": 3
+          }
+        ]
+      },
+      {
+        "label": "reserve=0.20 | 原计划(窗口交叠)",
+        "reserve": 0.2,
+        "horizon": 173,
+        "flows_total": 96,
+        "flows_done": 79,
+        "flows_active_at_end": 0,
+        "flows_lost": 17,
+        "flows_lost_bw": 1440.0,
+        "lost_by_reason": {
+          "device-offline": 8,
+          "no-capacity": 9
+        },
+        "lost_by_priority": {
+          "1": 2,
+          "2": 12,
+          "3": 3
+        },
+        "flows_deferred": 14,
+        "defer_ticks_total": 168,
+        "defer_ticks_max": 27,
+        "migrations_total": 31,
+        "migration_bw_total": 2620.0,
+        "migrations_by_reason": {
+          "upgrade-start": {
+            "count": 23,
+            "bw": 2000.0
+          },
+          "rollback": {
+            "count": 8,
+            "bw": 620.0
+          }
+        },
+        "oversub_ticks": 0,
+        "oversub_periods": [],
+        "oversub_by_resource": [],
+        "forwardable_ratio_mean": 0.9633,
+        "forwardable_ratio_min": 0.6897,
+        "goodput_bw_ratio": 0.9626,
+        "packets_forwarded": 32850,
+        "packets_dropped": 1422,
+        "packet_loss_ratio": 0.0415,
+        "rollbacks": [
+          {
+            "tick": 60,
+            "device": "S1",
+            "moved_back": 2,
+            "stayed": 0,
+            "forwardable": 25,
+            "waiting": 10
+          },
+          {
+            "tick": 75,
+            "device": "L2A",
+            "moved_back": 6,
+            "stayed": 0,
+            "forwardable": 40,
+            "waiting": 3
+          }
+        ]
+      },
+      {
+        "label": "reserve=0.25 | 原计划(窗口交叠)",
+        "reserve": 0.25,
+        "horizon": 173,
+        "flows_total": 96,
+        "flows_done": 76,
+        "flows_active_at_end": 0,
+        "flows_lost": 20,
+        "flows_lost_bw": 1700.0,
+        "lost_by_reason": {
+          "device-offline": 8,
+          "no-capacity": 11,
+          "defer-exceeded": 1
+        },
+        "lost_by_priority": {
+          "1": 2,
+          "2": 13,
+          "3": 5
+        },
+        "flows_deferred": 14,
+        "defer_ticks_total": 180,
+        "defer_ticks_max": 29,
+        "migrations_total": 29,
+        "migration_bw_total": 2520.0,
+        "migrations_by_reason": {
+          "upgrade-start": {
+            "count": 23,
+            "bw": 2000.0
+          },
+          "rollback": {
+            "count": 6,
+            "bw": 520.0
+          }
+        },
+        "oversub_ticks": 0,
+        "oversub_periods": [],
+        "oversub_by_resource": [],
+        "forwardable_ratio_mean": 0.959,
+        "forwardable_ratio_min": 0.6667,
+        "goodput_bw_ratio": 0.9592,
+        "packets_forwarded": 31586,
+        "packets_dropped": 1512,
+        "packet_loss_ratio": 0.0457,
+        "rollbacks": [
+          {
+            "tick": 60,
+            "device": "S1",
+            "moved_back": 2,
+            "stayed": 0,
+            "forwardable": 23,
+            "waiting": 9
+          },
+          {
+            "tick": 75,
+            "device": "L2A",
+            "moved_back": 4,
+            "stayed": 0,
+            "forwardable": 38,
+            "waiting": 3
+          }
+        ]
+      }
+    ],
+    "延后 T2(L2A) 至 [60, 90)": [
+      {
+        "label": "reserve=0.00 | 延后 T2(L2A) 至 [60, 90)",
+        "reserve": 0.0,
+        "horizon": 173,
+        "flows_total": 96,
+        "flows_done": 94,
+        "flows_active_at_end": 0,
+        "flows_lost": 2,
+        "flows_lost_bw": 200.0,
+        "lost_by_reason": {
+          "no-capacity": 2
+        },
+        "lost_by_priority": {
+          "2": 1,
+          "3": 1
+        },
+        "flows_deferred": 4,
+        "defer_ticks_total": 33,
+        "defer_ticks_max": 19,
+        "migrations_total": 43,
+        "migration_bw_total": 3700.0,
+        "migrations_by_reason": {
+          "upgrade-start": {
+            "count": 34,
+            "bw": 2880.0
+          },
+          "rollback": {
+            "count": 9,
+            "bw": 820.0
+          }
+        },
+        "oversub_ticks": 24,
+        "oversub_periods": [
+          {
+            "start": 63,
+            "end": 87
+          }
+        ],
+        "oversub_by_resource": [
+          {
+            "resource": "L2B-S1",
+            "start": 63,
+            "end": 87,
+            "peak_ratio": 1.211
+          },
+          {
+            "resource": "L2B",
+            "start": 68,
+            "end": 74,
+            "peak_ratio": 1.1
+          },
+          {
+            "resource": "L2B",
+            "start": 76,
+            "end": 81,
+            "peak_ratio": 1.1
+          }
+        ],
+        "forwardable_ratio_mean": 0.9949,
+        "forwardable_ratio_min": 0.94,
+        "goodput_bw_ratio": 0.9869,
+        "packets_forwarded": 36170,
+        "packets_dropped": 500,
+        "packet_loss_ratio": 0.0136,
+        "rollbacks": [
+          {
+            "tick": 60,
+            "device": "S1",
+            "moved_back": 3,
+            "stayed": 0,
+            "forwardable": 41,
+            "waiting": 0
+          },
+          {
+            "tick": 90,
+            "device": "L2A",
+            "moved_back": 6,
+            "stayed": 0,
+            "forwardable": 38,
+            "waiting": 0
+          }
+        ]
+      },
+      {
+        "label": "reserve=0.05 | 延后 T2(L2A) 至 [60, 90)",
+        "reserve": 0.05,
+        "horizon": 173,
+        "flows_total": 96,
+        "flows_done": 92,
+        "flows_active_at_end": 0,
+        "flows_lost": 4,
+        "flows_lost_bw": 480.0,
+        "lost_by_reason": {
+          "no-capacity": 4
+        },
+        "lost_by_priority": {
+          "2": 3,
+          "3": 1
+        },
+        "flows_deferred": 4,
+        "defer_ticks_total": 23,
+        "defer_ticks_max": 11,
+        "migrations_total": 43,
+        "migration_bw_total": 3700.0,
+        "migrations_by_reason": {
+          "upgrade-start": {
+            "count": 34,
+            "bw": 2880.0
+          },
+          "rollback": {
+            "count": 9,
+            "bw": 820.0
+          }
+        },
+        "oversub_ticks": 9,
+        "oversub_periods": [
+          {
+            "start": 63,
+            "end": 67
+          },
+          {
+            "start": 68,
+            "end": 69
+          },
+          {
+            "start": 70,
+            "end": 74
+          }
+        ],
+        "oversub_by_resource": [
+          {
+            "resource": "L2B-S1",
+            "start": 63,
+            "end": 67,
+            "peak_ratio": 1.1
+          },
+          {
+            "resource": "L2B-S1",
+            "start": 68,
+            "end": 69,
+            "peak_ratio": 1.1
+          },
+          {
+            "resource": "L2B",
+            "start": 70,
+            "end": 72,
+            "peak_ratio": 1.033
+          },
+          {
+            "resource": "L2B-S1",
+            "start": 70,
+            "end": 74,
+            "peak_ratio": 1.1
+          },
+          {
+            "resource": "L2B",
+            "start": 73,
+            "end": 74,
+            "peak_ratio": 1.033
+          }
+        ],
+        "forwardable_ratio_mean": 0.9964,
+        "forwardable_ratio_min": 0.9375,
+        "goodput_bw_ratio": 0.9924,
+        "packets_forwarded": 34850,
+        "packets_dropped": 316,
+        "packet_loss_ratio": 0.009,
+        "rollbacks": [
+          {
+            "tick": 60,
+            "device": "S1",
+            "moved_back": 3,
+            "stayed": 0,
+            "forwardable": 41,
+            "waiting": 0
+          },
+          {
+            "tick": 90,
+            "device": "L2A",
+            "moved_back": 6,
+            "stayed": 0,
+            "forwardable": 36,
+            "waiting": 0
+          }
+        ]
+      },
+      {
+        "label": "reserve=0.10 | 延后 T2(L2A) 至 [60, 90)",
+        "reserve": 0.1,
+        "horizon": 173,
+        "flows_total": 96,
+        "flows_done": 92,
+        "flows_active_at_end": 0,
+        "flows_lost": 4,
+        "flows_lost_bw": 360.0,
+        "lost_by_reason": {
+          "no-capacity": 4
+        },
+        "lost_by_priority": {
+          "1": 1,
+          "2": 1,
+          "3": 2
+        },
+        "flows_deferred": 6,
+        "defer_ticks_total": 44,
+        "defer_ticks_max": 19,
+        "migrations_total": 44,
+        "migration_bw_total": 3800.0,
+        "migrations_by_reason": {
+          "upgrade-start": {
+            "count": 34,
+            "bw": 2840.0
+          },
+          "rollback": {
+            "count": 10,
+            "bw": 960.0
+          }
+        },
+        "oversub_ticks": 9,
+        "oversub_periods": [
+          {
+            "start": 66,
+            "end": 67
+          },
+          {
+            "start": 71,
+            "end": 74
+          },
+          {
+            "start": 77,
+            "end": 82
+          }
+        ],
+        "oversub_by_resource": [
+          {
+            "resource": "L2B-S1",
+            "start": 66,
+            "end": 67,
+            "peak_ratio": 1.089
+          },
+          {
+            "resource": "L2B-S1",
+            "start": 71,
+            "end": 74,
+            "peak_ratio": 1.089
+          },
+          {
+            "resource": "L2B-S1",
+            "start": 77,
+            "end": 82,
+            "peak_ratio": 1.089
+          }
+        ],
+        "forwardable_ratio_mean": 0.993,
+        "forwardable_ratio_min": 0.9333,
+        "goodput_bw_ratio": 0.9854,
+        "packets_forwarded": 35354,
+        "packets_dropped": 558,
+        "packet_loss_ratio": 0.0155,
+        "rollbacks": [
+          {
+            "tick": 60,
+            "device": "S1",
+            "moved_back": 3,
+            "stayed": 0,
+            "forwardable": 40,
+            "waiting": 0
+          },
+          {
+            "tick": 90,
+            "device": "L2A",
+            "moved_back": 7,
+            "stayed": 0,
+            "forwardable": 35,
+            "waiting": 1
+          }
+        ]
+      },
+      {
+        "label": "reserve=0.15 | 延后 T2(L2A) 至 [60, 90)",
+        "reserve": 0.15,
+        "horizon": 173,
+        "flows_total": 96,
+        "flows_done": 88,
+        "flows_active_at_end": 0,
+        "flows_lost": 8,
+        "flows_lost_bw": 840.0,
+        "lost_by_reason": {
+          "no-capacity": 8
+        },
+        "lost_by_priority": {
+          "1": 1,
+          "2": 5,
+          "3": 2
+        },
+        "flows_deferred": 9,
+        "defer_ticks_total": 38,
+        "defer_ticks_max": 11,
+        "migrations_total": 41,
+        "migration_bw_total": 3420.0,
+        "migrations_by_reason": {
+          "upgrade-start": {
+            "count": 32,
+            "bw": 2660.0
+          },
+          "rollback": {
+            "count": 9,
+            "bw": 760.0
+          }
+        },
+        "oversub_ticks": 0,
+        "oversub_periods": [],
+        "oversub_by_resource": [],
+        "forwardable_ratio_mean": 0.9936,
+        "forwardable_ratio_min": 0.9535,
+        "goodput_bw_ratio": 0.9883,
+        "packets_forwarded": 33304,
+        "packets_dropped": 478,
+        "packet_loss_ratio": 0.0141,
+        "rollbacks": [
+          {
+            "tick": 60,
+            "device": "S1",
+            "moved_back": 3,
+            "stayed": 0,
+            "forwardable": 39,
+            "waiting": 0
+          },
+          {
+            "tick": 90,
+            "device": "L2A",
+            "moved_back": 6,
+            "stayed": 0,
+            "forwardable": 34,
+            "waiting": 0
+          }
+        ]
+      },
+      {
+        "label": "reserve=0.20 | 延后 T2(L2A) 至 [60, 90)",
+        "reserve": 0.2,
+        "horizon": 173,
+        "flows_total": 96,
+        "flows_done": 85,
+        "flows_active_at_end": 0,
+        "flows_lost": 11,
+        "flows_lost_bw": 1080.0,
+        "lost_by_reason": {
+          "no-capacity": 11
+        },
+        "lost_by_priority": {
+          "1": 2,
+          "2": 6,
+          "3": 3
+        },
+        "flows_deferred": 10,
+        "defer_ticks_total": 53,
+        "defer_ticks_max": 12,
+        "migrations_total": 41,
+        "migration_bw_total": 3420.0,
+        "migrations_by_reason": {
+          "upgrade-start": {
+            "count": 32,
+            "bw": 2660.0
+          },
+          "rollback": {
+            "count": 9,
+            "bw": 760.0
+          }
+        },
+        "oversub_ticks": 0,
+        "oversub_periods": [],
+        "oversub_by_resource": [],
+        "forwardable_ratio_mean": 0.991,
+        "forwardable_ratio_min": 0.9302,
+        "goodput_bw_ratio": 0.9857,
+        "packets_forwarded": 32608,
+        "packets_dropped": 580,
+        "packet_loss_ratio": 0.0175,
+        "rollbacks": [
+          {
+            "tick": 60,
+            "device": "S1",
+            "moved_back": 3,
+            "stayed": 0,
+            "forwardable": 37,
+            "waiting": 0
+          },
+          {
+            "tick": 90,
+            "device": "L2A",
+            "moved_back": 6,
+            "stayed": 0,
+            "forwardable": 32,
+            "waiting": 0
+          }
+        ]
+      },
+      {
+        "label": "reserve=0.25 | 延后 T2(L2A) 至 [60, 90)",
+        "reserve": 0.25,
+        "horizon": 173,
+        "flows_total": 96,
+        "flows_done": 83,
+        "flows_active_at_end": 0,
+        "flows_lost": 13,
+        "flows_lost_bw": 1300.0,
+        "lost_by_reason": {
+          "no-capacity": 13
+        },
+        "lost_by_priority": {
+          "1": 2,
+          "2": 7,
+          "3": 4
+        },
+        "flows_deferred": 11,
+        "defer_ticks_total": 119,
+        "defer_ticks_max": 27,
+        "migrations_total": 41,
+        "migration_bw_total": 3440.0,
+        "migrations_by_reason": {
+          "upgrade-start": {
+            "count": 31,
+            "bw": 2620.0
+          },
+          "rollback": {
+            "count": 10,
+            "bw": 820.0
+          }
+        },
+        "oversub_ticks": 8,
+        "oversub_periods": [
+          {
+            "start": 63,
+            "end": 64
+          },
+          {
+            "start": 65,
+            "end": 66
+          },
+          {
+            "start": 73,
+            "end": 74
+          },
+          {
+            "start": 76,
+            "end": 81
+          }
+        ],
+        "oversub_by_resource": [
+          {
+            "resource": "L2B-S1",
+            "start": 63,
+            "end": 64,
+            "peak_ratio": 1.1
+          },
+          {
+            "resource": "L2B-S1",
+            "start": 65,
+            "end": 66,
+            "peak_ratio": 1.1
+          },
+          {
+            "resource": "L2B-S1",
+            "start": 73,
+            "end": 74,
+            "peak_ratio": 1.1
+          },
+          {
+            "resource": "L2B-S1",
+            "start": 76,
+            "end": 81,
+            "peak_ratio": 1.1
+          }
+        ],
+        "forwardable_ratio_mean": 0.9785,
+        "forwardable_ratio_min": 0.8837,
+        "goodput_bw_ratio": 0.9628,
+        "packets_forwarded": 31744,
+        "packets_dropped": 1358,
+        "packet_loss_ratio": 0.041,
+        "rollbacks": [
+          {
+            "tick": 60,
+            "device": "S1",
+            "moved_back": 3,
+            "stayed": 0,
+            "forwardable": 35,
+            "waiting": 0
+          },
+          {
+            "tick": 90,
+            "device": "L2A",
+            "moved_back": 7,
+            "stayed": 0,
+            "forwardable": 32,
+            "waiting": 2
+          }
+        ]
+      }
+    ]
+  }
+}
